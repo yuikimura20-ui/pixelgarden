@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pixel garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barriecito&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><rect x='10' y='2' width='2' height='2' fill='%23a8d8a8'/><rect x='18' y='2' width='2' height='2' fill='%23a8d8a8'/><rect x='10' y='4' width='2' height='6' fill='%23a8d8a8'/><rect x='18' y='4' width='2' height='6' fill='%23a8d8a8'/><rect x='12' y='6' width='6' height='2' fill='%23a8d8a8'/><rect x='6' y='10' width='8' height='8' fill='%23e07856'/><rect x='7' y='9' width='6' height='2' fill='%23e07856'/><rect x='5' y='12' width='2' height='4' fill='%23e07856'/><rect x='13' y='12' width='2' height='4' fill='%23e07856'/><rect x='7' y='17' width='6' height='2' fill='%23e07856'/><rect x='16' y='10' width='8' height='8' fill='%23e07856'/><rect x='17' y='9' width='6' height='2' fill='%23e07856'/><rect x='15' y='12' width='2' height='4' fill='%23e07856'/><rect x='23' y='12' width='2' height='4' fill='%23e07856'/><rect x='17' y='17' width='6' height='2' fill='%23e07856'/><rect x='8' y='11' width='2' height='2' fill='%23f4a090'/><rect x='18' y='11' width='2' height='2' fill='%23f4a090'/></svg>") 16 16, auto !important;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Barriecito', system-ui;
+      background-color: #f0ece0;
+      background-image: url('Images/greenpaper.jpeg.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ── Green paper ── */
+    /* Replace the background-image with your own green paper image.
+       If you don't have one yet, it falls back to a solid olive colour. */
+    .green-paper {
+      position: relative;
+      width: min(92vw, 920px);
+      height: min(85vh, 620px);
+      background-color: #8a9a45;                      /* fallback */
+      background-image: url('Images/greenpaper.jpeg'); /* your image */
+      background-size: cover;
+      background-position: center;
+        background-size: 50%;      /* scales to 50% of container width */
+  background-size: 700px;    /* fixed width, height auto */
+  background-size: 700px 700px; /* explicit width AND height */
+
+      flex-shrink: 0;
+    }
+
+
+
+.card {
+  position: absolute;
+  background: #faf8f0;
+  border: 1px solid #a8c8d8;
+}
+
+/* Top-left card — tilted left */
+.card-1 { top: 1%; left: 10%; width: 10%; rotate: -8deg; }
+
+/* Top-center card — slightly tilted */
+.card-2 { top: 2%; left: 38%; width: 8%; rotate: 2deg; }
+
+/* Bottom-left card — large, slight tilt */
+.card-3 { top: 48%; left: 17%; width: 15%; rotate: -2deg; }
+
+/* Bottom-center card — tall, slight tilt */
+.card-4 { top: 60%; right: 10%; width: 20%; rotate: 1deg; }
+
+/* Right card — tilted right */
+.card-5 { top: 18%; right: 4%; width: 20%; rotate: 3deg; }
+
+
+    /* ── Cards ── */
+    .card {
+      position: absolute;
+      background: #f5f0e8;
+      border: 1px solid #a8ac6c;
+      padding: 9px;
+      
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .pixel-grid {
+      display: grid;
+      border: 0.5px solid #5aabb570;
+    }
+
+    .px {
+      border: 0.5px solid #5aabb520;
+      background: #f5f0e8;
+    }
+
+    /* ── Centre title + button overlay ── */
+    .overlay {
+      
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 50;
+      /* semi-transparent pill so text stays readable over the cards */
+    
+    }
+
+
+
+    .enter-btn {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Barriecito', system-ui;
+      padding: 5px 36px;
+      background-color: #ede2bb;
+      color: #a8ac6c;
+      border: none;
+      border-radius: 00px;
+      font-size: clamp(18px, 3vw, 26px);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: popIn 0.6s 0.6s ease both;
+    }
+
+   
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: var(--t) scale(0.75); }
+      to   { opacity: 1; transform: var(--t); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="green-paper" id="paper">
+    <!-- Cards injected by JS -->
+    <div class="overlay">
+    <img src="Images/pixelgarden.png" width="700" alt="pixelgarden" />
+
+      <a class="enter-btn" href="game.html">let's create →</a>
+    </div>
+  </div>
+
+  <div class="scattered-grid">
+  <img class="card card-1" src="Images/tulip.png" alt="Grid 1" />
+  <img class="card card-2" src="Images/pear.png" alt="Grid 2" />
+    <img class="card card-3" src="Images/lavneder.png" alt="Grid 3" />
+  <img class="card card-4" src="Images/weinerdog.png" alt="Grid 4" />
+  <img class="card card-5" src="Images/cherry.png" alt="Grid 5" />
+  <!-- etc. -->
+</div>
+
+<script>
+  document.querySelectorAll('.scattered-grid img').forEach(img => {
+    let isDragging = false;
+    let startX, startY, origLeft, origTop;
+
+    // Make sure each image is absolutely positioned
+    img.style.position = 'absolute';
+
+    img.addEventListener('mousedown', e => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = img.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      img.style.zIndex = 1000;
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      img.style.left = (origLeft + dx) + 'px';
+      img.style.top = (origTop + dy) + 'px';
+      img.style.right = 'auto'; // clear any right/bottom positioning
+      img.style.bottom = 'auto';
+    });
+
+    document.addEventListener('mouseup', () => {
+      isDragging = false;
+      img.style.zIndex = '';
+    });
+
+    // Touch support for mobile
+    img.addEventListener('touchstart', e => {
+      const touch = e.touches[0];
+      isDragging = true;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      const rect = img.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      img.style.zIndex = 1000;
+      e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('touchmove', e => {
+      if (!isDragging) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      img.style.left = (origLeft + dx) + 'px';
+      img.style.top = (origTop + dy) + 'px';
+      img.style.right = 'auto';
+      img.style.bottom = 'auto';
+    }, { passive: false });
+
+    document.addEventListener('touchend', () => {
+      isDragging = false;
+      img.style.zIndex = '';
+    });
+  });
+</script>
+
+
+</body>
+</html>
